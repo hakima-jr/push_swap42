@@ -43,6 +43,8 @@ void	ft_bench(t_data *data)
 {
 	int	nb;
 
+	if (!&data->flag || !&data->bench)
+		return ;
 	nb = (int)((data->bench.disorder * 10000));
 	ft_mini_printf(2, "[bench] disorder: %d.", nb / 100);
 	if (nb % 100 < 10)

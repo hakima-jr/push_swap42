@@ -6,7 +6,7 @@
 /*   By: hjarmim <hjarmim@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 13:03:39 by hjarmim           #+#    #+#             */
-/*   Updated: 2026/12/20 14:26:37 by hjarmim          ###   ########.fr       */
+/*   Updated: 2026/12/25 17:22:47 by hjarmim          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ static int	parse_args(int argc, char **argv, t_data *data)
 	i = 1;
 	while (i < argc)
 	{
-		if (ft_parse(&data->stack_a,argv[i], data))
+		if (ft_parse(&data->stack_a, argv[i], data))
 		{
 			ft_lstclear(&data->stack_a);
 			return (1);
@@ -43,8 +43,6 @@ static int	check_sorted(t_data *data)
 {
 	if (is_sorted(data->stack_a))
 	{
-		if (data->flag.bench)
-			ft_bench(data);
 		ft_lstclear(&data->stack_a);
 		ft_lstclear(&data->stack_b);
 		return (1);
@@ -58,9 +56,15 @@ static void	sort_stack(t_data *data)
 
 	size = ft_lstsize(data->stack_a);
 	if (size <= 3)
+	{
 		ft_sort_tree(&data->stack_a, data);
+		return ;
+	}
 	else if (size <= 5)
+	{
 		ft_sort_five(&data->stack_a, data);
+		return ;
+	}
 	check_flag(data);
 }
 
@@ -76,21 +80,18 @@ int	main(int argc, char **argv)
 	init_stacks(data);
 	if (parse_args(argc, argv, data))
 	{
-		free(data); // <-------------==
+		free(data);
 		return (1);
 	}
 	assign_index(data->stack_a);
 	data->bench.disorder = ft_disorder(data->stack_a);
-	if (check_sorted(data)) // <--------------==
-	{
-		free(data);
-		return (0);
-	}
+	if (check_sorted(data))
+		return (free(data), 0);
 	sort_stack(data);
 	if (data->flag.bench && data->stack_a)
 		ft_bench(data);
 	ft_lstclear(&data->stack_a);
 	ft_lstclear(&data->stack_b);
-	free(data); // < -------------==
+	free(data);
 	return (0);
 }

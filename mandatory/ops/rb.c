@@ -16,7 +16,7 @@ void	ft_r_b(t_data *data)
 {
 	t_list	*first;
 
-	if (!data->stack_b || !data->stack_b || !((*data->stack_b).next))
+	if (!data->stack_b || !data->stack_b->next)
 		return ;
 	first = data->stack_b;
 	data->stack_b = first->next;

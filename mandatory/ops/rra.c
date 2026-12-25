@@ -17,7 +17,7 @@ void	ft_rra(t_data *data)
 	t_list	*befor_last;
 	t_list	*last;
 
-	if (!data->stack_a || !((*data->stack_a).next))
+	if (!data->stack_a || !data->stack_a->next)
 	{
 		return ;
 	}

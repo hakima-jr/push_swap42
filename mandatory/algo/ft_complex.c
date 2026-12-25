@@ -6,7 +6,7 @@
 /*   By: hjarmim <hjarmim@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 12:57:50 by hjarmim           #+#    #+#             */
-/*   Updated: 2026/12/20 14:17:01 by hjarmim          ###   ########.fr       */
+/*   Updated: 2026/12/20 17:23:24 by hjarmim          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,6 @@ void	assign_index(t_list *stack_a)
 		}
 		current->index = index;
 		current = current->next;
-		// printf("%d",current->index);
 	}
 }
 
@@ -58,7 +57,7 @@ static void	ft_radix(t_data *data)
 	int	i;
 	int	max_bits;
 
-	if (!data->stack_a) // <----------------==
+	if (!data->stack_a)
 		return ;
 	i = 0;
 	max_bits = get_max_bits(data->stack_a);
@@ -81,7 +80,7 @@ static void	ft_radix(t_data *data)
 
 void	ft_complex(t_list **stack_a, t_data *data)
 {
-	if (!stack_a || !*stack_a) // <----------------==
+	if (!stack_a || !*stack_a)
 		return ;
 	data->bench.strategy = 3;
 	if (is_sorted(*stack_a))

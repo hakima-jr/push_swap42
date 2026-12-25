@@ -6,7 +6,7 @@
 /*   By: hjarmim <hjarmim@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 17:02:52 by hjarmim           #+#    #+#             */
-/*   Updated: 2026/12/20 14:10:14 by hjarmim          ###   ########.fr       */
+/*   Updated: 2026/12/20 17:46:21 by hjarmim          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 
 # include <unistd.h>
 # include <limits.h>
-# include <stdio.h>
 # include <stdlib.h>
 # include <stdarg.h>
 
@@ -45,10 +44,10 @@ typedef struct s_bench
 
 typedef struct s_data
 {
-	t_list *stack_a;
-	t_list *stack_b;
-	t_flags flag;
-	t_bench bench;
+	t_list	*stack_a;
+	t_list	*stack_b;
+	t_flags	flag;
+	t_bench	bench;
 }	t_data;
 
 /* lst */

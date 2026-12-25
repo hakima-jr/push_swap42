@@ -6,7 +6,7 @@
 /*   By: hjarmim <hjarmim@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 11:11:22 by hjarmim           #+#    #+#             */
-/*   Updated: 2026/12/20 14:01:50 by hjarmim          ###   ########.fr       */
+/*   Updated: 2026/12/25 17:01:16 by hjarmim          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,14 +69,19 @@ static void	move_min_to_b(t_list **stack_a, t_data *data)
 void	ft_sort_five(t_list **stack_a, t_data *data)
 {
 	int	count;
+	int	to_push;
 
 	count = 0;
-	while (count < 2)
+	to_push = ft_lstsize(*stack_a) - 3;
+	while (count < to_push)
 	{
 		move_min_to_b(stack_a, data);
 		count++;
 	}
 	ft_sort_tree(stack_a, data);
-	ft_pa(data);
-	ft_pa(data);
+	while (count > 0)
+	{
+		ft_pa(data);
+		count--;
+	}
 }

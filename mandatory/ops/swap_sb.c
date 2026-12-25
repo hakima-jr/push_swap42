@@ -17,7 +17,7 @@ void	ft_swap_b(t_data *data)
 	t_list	*first;
 	t_list	*second;
 
-	if (!data->stack_b || !(*data->stack_b).next)
+	if (!data->stack_b || !data->stack_b->next)
 		return ;
 	first = data->stack_b;
 	second = first->next;

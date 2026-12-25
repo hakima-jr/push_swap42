@@ -20,7 +20,6 @@ t_list	*ft_lstnew(int content)
 	if (!lst)
 		return (NULL);
 	lst->content = content;
-	lst->index = 0; // <----------
 	lst->next = NULL;
 	return (lst);
 }

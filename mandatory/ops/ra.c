@@ -21,7 +21,6 @@ void	ft_r_a(t_data *data)
 	first = data->stack_a;
 	data->stack_a = first->next;
 	first->next = NULL;
-
 	ft_lstadd_back(&data->stack_a, first);
 	if (data->flag.bench)
 	{

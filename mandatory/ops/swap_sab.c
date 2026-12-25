@@ -26,8 +26,8 @@ static void	ft_swap(t_list **stack)
 
 void	ft_swap_a_b(t_data *data)
 {
-	if ((!data->stack_a || !(data->stack_a)->next)
-		&& (!data->stack_b || !(data->stack_b)->next))
+	if ((!data->stack_a || !data->stack_a->next)
+		&& (!data->stack_b || !data->stack_b->next))
 		return ;
 	ft_swap(&data->stack_a);
 	ft_swap(&data->stack_b);

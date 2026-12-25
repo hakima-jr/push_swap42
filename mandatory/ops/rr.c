@@ -16,7 +16,7 @@ void	ft_rr(t_data *data)
 {
 	t_list	*tmp;
 
-	if (data->stack_a && (data->stack_a)->next)
+	if (data->stack_a && &data->stack_a && (data->stack_a)->next)
 	{
 		tmp = data->stack_a;
 		data->stack_a = tmp->next;
